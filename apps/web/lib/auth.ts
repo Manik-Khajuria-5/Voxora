@@ -65,4 +65,8 @@ export const auth = betterAuth({
   ],
 });
 
+export const isGoogleEnabled = Boolean(
+  process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET,
+);
+
 export type Session = typeof auth.$Infer.Session;
