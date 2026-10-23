@@ -1,25 +1,18 @@
 import Link from "next/link";
 import { AuthCard } from "@/components/auth-card";
-import { EmailAuthForm } from "@/components/email-auth-form";
-import { GoogleButton } from "@/components/google-button";
-import { PhoneAuthForm } from "@/components/phone-auth-form";
+import { AuthOptions } from "@/components/auth-options";
 import { isGoogleEnabled } from "@/lib/auth";
 
 export default function LoginPage() {
   return (
     <AuthCard title="Welcome back" subtitle="Sign in to talk to your assistant.">
-      {isGoogleEnabled && (
-        <>
-          <GoogleButton />
-          <div className="text-center text-xs uppercase text-zinc-600">or</div>
-        </>
-      )}
-      <PhoneAuthForm />
-      <div className="text-center text-xs uppercase text-zinc-600">or</div>
-      <EmailAuthForm mode="login" />
-      <p className="text-center text-sm text-zinc-400">
+      <AuthOptions mode="login" googleEnabled={isGoogleEnabled} />
+      <p className="text-center text-sm text-muted-foreground">
         New here?{" "}
-        <Link href="/signup" className="text-zinc-100 underline">
+        <Link
+          href="/signup"
+          className="font-medium text-primary underline-offset-4 hover:underline"
+        >
           Create an account
         </Link>
       </p>

@@ -2,7 +2,9 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { type FormEvent, Suspense, useState } from "react";
-import { AuthCard, inputClass, primaryButtonClass } from "@/components/auth-card";
+import { AuthCard } from "@/components/auth-card";
+import { Field, FormError } from "@/components/field";
+import { Button } from "@/components/ui/button";
 import { authClient } from "@/lib/auth-client";
 
 function ResetPasswordForm() {
@@ -26,19 +28,20 @@ function ResetPasswordForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-3">
-      <input
+    <form onSubmit={handleSubmit} className="space-y-4">
+      <Field
+        label="New password"
         name="password"
+        autoComplete="new-password"
         type="password"
-        placeholder="New password"
+        placeholder="At least 8 characters"
         minLength={8}
         required
-        className={inputClass}
       />
-      {error && <p className="text-sm text-red-400">{error}</p>}
-      <button type="submit" disabled={pending || !token} className={primaryButtonClass}>
+      <FormError>{error}</FormError>
+      <Button type="submit" size="lg" disabled={pending || !token} className="w-full">
         Set new password
-      </button>
+      </Button>
     </form>
   );
 }

@@ -1,7 +1,9 @@
 "use client";
 
 import { type FormEvent, useState } from "react";
-import { AuthCard, inputClass, primaryButtonClass } from "@/components/auth-card";
+import { AuthCard } from "@/components/auth-card";
+import { Field } from "@/components/field";
+import { Button } from "@/components/ui/button";
 import { authClient } from "@/lib/auth-client";
 
 export default function ForgotPasswordPage() {
@@ -20,15 +22,22 @@ export default function ForgotPasswordPage() {
   return (
     <AuthCard title="Reset password" subtitle="We will email you a link to set a new password.">
       {sent ? (
-        <p className="text-sm text-zinc-300">
+        <p className="rounded-lg border bg-white p-4 text-sm">
           If that email has an account, a reset link is on its way.
         </p>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-3">
-          <input name="email" type="email" placeholder="Email" required className={inputClass} />
-          <button type="submit" disabled={pending} className={primaryButtonClass}>
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <Field
+            label="Email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            placeholder="you@example.com"
+            required
+          />
+          <Button type="submit" size="lg" disabled={pending} className="w-full">
             Send reset link
-          </button>
+          </Button>
         </form>
       )}
     </AuthCard>

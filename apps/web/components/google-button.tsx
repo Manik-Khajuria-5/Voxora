@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { authClient } from "@/lib/auth-client";
-import { secondaryButtonClass } from "./auth-card";
+import { Button } from "./ui/button";
 
 export function GoogleButton() {
   const [pending, setPending] = useState(false);
@@ -14,13 +14,15 @@ export function GoogleButton() {
   }
 
   return (
-    <button
+    <Button
       type="button"
+      variant="outline"
+      size="lg"
       onClick={signInWithGoogle}
       disabled={pending}
-      className={secondaryButtonClass}
+      className="w-full"
     >
       Continue with Google
-    </button>
+    </Button>
   );
 }

@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type FormEvent, useState } from "react";
 import { authClient } from "@/lib/auth-client";
-import { inputClass, primaryButtonClass } from "./auth-card";
+import { Field, FormError } from "./field";
+import { Button } from "./ui/button";
 
 function ResendVerification({ email }: { email: string }) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
@@ -24,18 +25,21 @@ function ResendVerification({ email }: { email: string }) {
 
   return (
     <div className="space-y-2 text-sm">
-      <button
+      <Button
         type="button"
+        variant="link"
         onClick={handleResend}
         disabled={status === "sending"}
-        className="text-zinc-300 underline disabled:opacity-50"
+        className="h-auto p-0"
       >
         {status === "sending" ? "Sending..." : "Resend verification email"}
-      </button>
+      </Button>
       {status === "sent" && (
-        <p className="text-zinc-400">If this account needs verifying, a new link is on its way.</p>
+        <p className="text-muted-foreground">
+          If this account needs verifying, a new link is on its way.
+        </p>
       )}
-      {error && <p className="text-red-400">{error}</p>}
+      <FormError>{error}</FormError>
     </div>
   );
 }
@@ -81,7 +85,7 @@ export function EmailAuthForm({ mode }: { mode: "login" | "signup" }) {
 
   if (checkEmail) {
     return (
-      <div className="space-y-3 rounded-md border border-zinc-800 p-4 text-sm text-zinc-300">
+      <div className="space-y-3 rounded-lg border bg-white p-4 text-sm">
         <p>Check your inbox for a link to verify your email, then you will be signed in.</p>
         {unverifiedEmail && <ResendVerification email={unverifiedEmail} />}
       </div>
@@ -89,29 +93,40 @@ export function EmailAuthForm({ mode }: { mode: "login" | "signup" }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-3">
+    <form onSubmit={handleSubmit} className="space-y-4">
       {mode === "signup" && (
-        <input name="name" placeholder="Name" required className={inputClass} />
+        <Field label="Name" name="name" autoComplete="name" placeholder="Your name" required />
       )}
-      <input name="email" type="email" placeholder="Email" required className={inputClass} />
-      <input
+      <Field
+        label="Email"
+        name="email"
+        type="email"
+        autoComplete="email"
+        placeholder="you@example.com"
+        required
+      />
+      <Field
+        label="Password"
         name="password"
         type="password"
-        placeholder="Password"
+        autoComplete={mode === "signup" ? "new-password" : "current-password"}
+        placeholder="At least 8 characters"
         minLength={8}
         required
-        className={inputClass}
       />
-      {error && <p className="text-sm text-red-400">{error}</p>}
+      <FormError>{error}</FormError>
       {unverifiedEmail && <ResendVerification key={unverifiedEmail} email={unverifiedEmail} />}
       {mode === "login" && (
-        <Link href="/forgot-password" className="block text-right text-xs text-zinc-400 underline">
+        <Link
+          href="/forgot-password"
+          className="block text-right text-sm text-primary hover:underline"
+        >
           Forgot password?
         </Link>
       )}
-      <button type="submit" disabled={pending} className={primaryButtonClass}>
+      <Button type="submit" size="lg" disabled={pending} className="w-full">
         {mode === "signup" ? "Create account" : "Sign in"}
-      </button>
+      </Button>
     </form>
   );
 }

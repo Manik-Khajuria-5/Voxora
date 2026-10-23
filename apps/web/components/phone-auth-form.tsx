@@ -3,7 +3,8 @@
 import { useRouter } from "next/navigation";
 import { type FormEvent, useState } from "react";
 import { authClient } from "@/lib/auth-client";
-import { inputClass, secondaryButtonClass } from "./auth-card";
+import { Field, FormError } from "./field";
+import { Button } from "./ui/button";
 
 export function PhoneAuthForm() {
   const router = useRouter();
@@ -42,27 +43,29 @@ export function PhoneAuthForm() {
 
   if (!codeSent) {
     return (
-      <form onSubmit={sendCode} className="space-y-3">
-        <input
+      <form onSubmit={sendCode} className="space-y-4">
+        <Field
+          label="Phone number"
           type="tel"
+          autoComplete="tel"
           placeholder="+91 98765 43210"
           value={phone}
           onChange={(event) => setPhone(event.target.value.replace(/[^\d+]/g, ""))}
           required
-          className={inputClass}
         />
-        {error && <p className="text-sm text-red-400">{error}</p>}
-        <button type="submit" disabled={pending} className={secondaryButtonClass}>
+        <FormError>{error}</FormError>
+        <Button type="submit" size="lg" disabled={pending} className="w-full">
           Text me a code
-        </button>
+        </Button>
       </form>
     );
   }
 
   return (
-    <form onSubmit={verifyCode} className="space-y-3">
-      <p className="text-sm text-zinc-400">Enter the 6-digit code sent to {phone}.</p>
-      <input
+    <form onSubmit={verifyCode} className="space-y-4">
+      <p className="text-sm text-muted-foreground">Enter the 6-digit code sent to {phone}.</p>
+      <Field
+        label="Code"
         name="code"
         inputMode="numeric"
         autoComplete="one-time-code"
@@ -70,19 +73,14 @@ export function PhoneAuthForm() {
         maxLength={6}
         placeholder="123456"
         required
-        className={inputClass}
       />
-      {error && <p className="text-sm text-red-400">{error}</p>}
-      <button type="submit" disabled={pending} className={secondaryButtonClass}>
+      <FormError>{error}</FormError>
+      <Button type="submit" size="lg" disabled={pending} className="w-full">
         Verify and continue
-      </button>
-      <button
-        type="button"
-        onClick={() => setCodeSent(false)}
-        className="w-full text-xs text-zinc-400 underline"
-      >
+      </Button>
+      <Button type="button" variant="link" onClick={() => setCodeSent(false)} className="w-full">
         Use a different number
-      </button>
+      </Button>
     </form>
   );
 }
