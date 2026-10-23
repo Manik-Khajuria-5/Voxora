@@ -1,9 +1,94 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --primary: #007c86;
+  --primary-foreground: #ffffff;
+  --secondary: #e0efef;
+  --secondary-foreground: #0f2c32;
+  --muted: #f2f8f8;
+  --muted-foreground: #4b5a5e;
+  --accent: #e0efef;
+  --accent-foreground: #0f2c32;
+  --destructive: #c53030;
+  --border: #cfe3e5;
+  --input: #cfe3e5;
+  --ring: #007c86;
+  --navy: #0e1f31;
+  --deep: #0f2c32;
+  --glow: #66ccd1;
+  --radius: 0.75rem;
 }
 
-body {
-  @apply min-h-dvh bg-zinc-950 text-zinc-100 antialiased;
+@theme inline {
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-navy: var(--navy);
+  --color-deep: var(--deep);
+  --color-glow: var(--glow);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 4px);
+  --animate-rise: rise 0.6s ease-out;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-dvh bg-zinc-950 text-zinc-100 antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@utility surface-mist {
+  background-image:
+    radial-gradient(60% 50% at 50% 0%, #bcdfe1 0%, transparent 100%),
+    linear-gradient(180deg, #d3e9ec 0%, #e3f2f3 55%, #ffffff 100%);
+}
+
+@utility surface-glass {
+  background-image: linear-gradient(125deg, #eaf8f9 0%, #f6fcfc 45%, #c6ecee 100%);
+}
+
+@utility surface-night {
+  background-image: linear-gradient(90deg, var(--navy) 0%, #0c3040 50%, var(--navy) 100%);
+}
+
+@utility surface-call {
+  background-image:
+    radial-gradient(90% 60% at 50% 100%, #00808a 0%, transparent 100%),
+    linear-gradient(180deg, var(--navy) 0%, #0f3a49 100%);
 }
