@@ -25,7 +25,8 @@ const maxStartsPerWindow = 10;
 const startWindow = "10 minutes";
 const maxCallSeconds = 30 * 60;
 
-const dailyLimitSeconds = () => Number(process.env.DAILY_MINUTE_LIMIT || 60) * 60;
+export const dailyMinuteLimit = () => Number(process.env.DAILY_MINUTE_LIMIT || 60);
+const dailyLimitSeconds = () => dailyMinuteLimit() * 60;
 
 const conversations = schema.conversations;
 const elapsedSeconds = sql<number>`coalesce(sum(coalesce(${conversations.durationSec}, extract(epoch from now() - ${conversations.startedAt})::int)), 0)::int`;
