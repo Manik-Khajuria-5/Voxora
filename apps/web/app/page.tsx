@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { FactBand } from "@/components/landing/fact-band";
+import { Features } from "@/components/landing/features";
 import { Hero } from "@/components/landing/hero";
 import { SiteFooter } from "@/components/landing/site-footer";
 import { SiteHeader } from "@/components/landing/site-header";
@@ -15,6 +16,7 @@ export default async function LandingPage() {
         <main>
           <Hero />
           <FactBand dailyMinutes={dailyMinuteLimit()} />
+          <Features />
         </main>
       </div>
       <SiteFooter />
