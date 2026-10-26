@@ -2,15 +2,17 @@ import { CallMeButton } from "@/components/call-me-button";
 import { TalkPanel } from "@/components/talk-panel";
 import { requireSession } from "@/lib/session";
 
-export default async function HomePage() {
+export default async function TalkPage() {
   const { user } = await requireSession();
   const phone = user.phoneNumberVerified ? user.phoneNumber : null;
   return (
-    <main className="mx-auto flex max-w-xl flex-col items-center gap-10 px-6 py-16 text-center">
+    <main className="mx-auto flex max-w-2xl flex-col items-center gap-8 px-4 py-12 sm:px-6 text-center">
       <div className="space-y-2">
-        <h1 className="text-4xl font-semibold tracking-tight">Voice Agent</h1>
-        <p className="text-zinc-400">
-          Talk to an assistant that remembers you, in the browser or over the phone.
+        <h1 className="text-4xl font-medium tracking-tight sm:text-5xl">
+          What's <span className="text-primary">on your mind?</span>
+        </h1>
+        <p className="text-muted-foreground">
+          Press the button and talk. Headphones give the best results.
         </p>
       </div>
       <TalkPanel />

@@ -14,7 +14,7 @@ export default async function LandingPage() {
   if (await getSession()) redirect("/talk");
   return (
     <>
-      <div className="surface-mist pt-3 text-foreground">
+      <div className="surface-mist pt-3">
         <SiteHeader />
         <main>
           <Hero />

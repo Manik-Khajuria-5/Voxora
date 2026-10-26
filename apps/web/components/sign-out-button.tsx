@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
+import { Button } from "./ui/button";
 
 export function SignOutButton() {
   const router = useRouter();
@@ -13,8 +14,8 @@ export function SignOutButton() {
   }
 
   return (
-    <button type="button" onClick={signOut} className="text-sm text-zinc-400 hover:text-zinc-100">
+    <Button type="button" variant="outline" onClick={signOut}>
       Sign out
-    </button>
+    </Button>
   );
 }
