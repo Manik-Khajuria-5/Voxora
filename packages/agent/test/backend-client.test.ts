@@ -1,5 +1,5 @@
 import type { Turn } from "@voice-agent/shared";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { BackendClient } from "../src/backend-client";
 
 const turn = (seq: number): Turn => ({
@@ -64,15 +64,18 @@ describe("BackendClient", () => {
   });
 
   it("sends heartbeats until stopped", async () => {
+    vi.useFakeTimers();
+    onTestFinished(() => {
+      vi.useRealTimers();
+    });
     const calls: { path: string; body: unknown }[] = [];
     const backend = client([], calls);
     const stop = backend.startHeartbeat(5);
-    await new Promise((resolve) => setTimeout(resolve, 18));
+    await vi.advanceTimersByTimeAsync(18);
     stop();
-    const sent = calls.length;
-    await new Promise((resolve) => setTimeout(resolve, 15));
-    expect(sent).toBeGreaterThanOrEqual(2);
-    expect(calls.length).toBe(sent);
+    expect(calls.length).toBe(3);
+    await vi.advanceTimersByTimeAsync(15);
+    expect(calls.length).toBe(3);
     expect(new Set(calls.map((call) => call.path))).toEqual(new Set(["/api/internal/heartbeat"]));
   });
 });
