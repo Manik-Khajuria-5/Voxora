@@ -1,4 +1,5 @@
 import { desc, eq, schema } from "@voice-agent/db";
+import { AppPage } from "@/components/app-page";
 import { MemoryList } from "@/components/memory-list";
 import { PhoneLinkForm } from "@/components/phone-link-form";
 import { db } from "@/lib/db";
@@ -17,27 +18,26 @@ export default async function SettingsPage() {
     .orderBy(desc(schema.memories.updatedAt));
 
   return (
-    <main className="mx-auto flex max-w-2xl flex-col gap-10 px-6 py-12">
-      <h1 className="text-2xl font-semibold tracking-tight">Settings</h1>
-      <section className="flex flex-col gap-4">
+    <AppPage title="Settings">
+      <section className="flex flex-col gap-5 rounded-3xl border bg-white p-6 sm:p-8">
         <div className="space-y-1">
           <h2 className="text-lg font-medium">Phone number</h2>
-          <p className="text-sm text-zinc-400">
+          <p className="text-sm text-muted-foreground">
             Call the assistant from this number, or have it call you. Only a verified number can
             reach your history.
           </p>
         </div>
         <PhoneLinkForm current={user.phoneNumberVerified ? (user.phoneNumber ?? null) : null} />
       </section>
-      <section className="flex flex-col gap-4">
+      <section className="flex flex-col gap-5 rounded-3xl border bg-white p-6 sm:p-8">
         <div className="space-y-1">
           <h2 className="text-lg font-medium">Memory</h2>
-          <p className="text-sm text-zinc-400">
+          <p className="text-sm text-muted-foreground">
             The assistant remembers these facts from your conversations and uses them in later ones.
           </p>
         </div>
         <MemoryList memories={memories} />
       </section>
-    </main>
+    </AppPage>
   );
 }
