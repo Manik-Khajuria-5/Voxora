@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { EmailAuthForm } from "../email-auth-form";
 
-const technologies = ["Claude", "Deepgram", "Cartesia", "Twilio", "E2B"];
+const technologies = ["Deepgram", "Cartesia", "Twilio", "E2B"];
 
 export function Hero() {
   return (
