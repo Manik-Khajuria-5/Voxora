@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { AppNav } from "@/components/app-nav";
 import { Brand } from "@/components/brand";
 import { PillBar } from "@/components/pill-bar";
+import { SessionKeeper } from "@/components/session-keeper";
 import { SignOutButton } from "@/components/sign-out-button";
 import { requireSession } from "@/lib/session";
 
@@ -9,6 +10,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
   const { user } = await requireSession();
   return (
     <div className="surface-mist min-h-dvh pt-3">
+      <SessionKeeper />
       <PillBar>
         <Brand href="/talk" compact />
         <AppNav />

@@ -42,6 +42,7 @@ export function PhoneLinkForm({ current }: { current: string | null }) {
       setError(result.error.message ?? "Invalid code");
       return;
     }
+    await authClient.getSession({ query: { disableCookieCache: true } });
     setCodeSent(false);
     setEditing(false);
     router.refresh();

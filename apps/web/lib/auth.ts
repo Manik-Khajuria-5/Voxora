@@ -17,6 +17,9 @@ function googleProvider() {
 export const auth = betterAuth({
   appName: "Voice Agent",
   database: drizzleAdapter(db, { provider: "pg", schema }),
+  session: {
+    cookieCache: { enabled: true, maxAge: 300 },
+  },
   emailAndPassword: {
     enabled: true,
     minPasswordLength: 8,
