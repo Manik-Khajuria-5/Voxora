@@ -3,7 +3,8 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { type FormEvent, Suspense, useState } from "react";
 import { AuthCard } from "@/components/auth-card";
-import { Field, FormError } from "@/components/field";
+import { FormError } from "@/components/field";
+import { PasswordField } from "@/components/password-field";
 import { Button } from "@/components/ui/button";
 import { authClient } from "@/lib/auth-client";
 
@@ -29,11 +30,10 @@ function ResetPasswordForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <Field
+      <PasswordField
         label="New password"
         name="password"
         autoComplete="new-password"
-        type="password"
         placeholder="At least 8 characters"
         minLength={8}
         required

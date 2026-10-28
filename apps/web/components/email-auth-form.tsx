@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { type FormEvent, useState } from "react";
 import { authClient } from "@/lib/auth-client";
 import { Field, FormError } from "./field";
+import { PasswordField } from "./password-field";
 import { Button } from "./ui/button";
 
 function ResendVerification({ email }: { email: string }) {
@@ -105,10 +106,9 @@ export function EmailAuthForm({ mode }: { mode: "login" | "signup" }) {
         placeholder="you@example.com"
         required
       />
-      <Field
+      <PasswordField
         label="Password"
         name="password"
-        type="password"
         autoComplete={mode === "signup" ? "new-password" : "current-password"}
         placeholder="At least 8 characters"
         minLength={8}
