@@ -7,6 +7,7 @@ import { SiteFooter } from "@/components/landing/site-footer";
 import { SiteHeader } from "@/components/landing/site-header";
 import { Steps } from "@/components/landing/steps";
 import { UseCases } from "@/components/landing/use-cases";
+import { isGoogleEnabled } from "@/lib/auth";
 import { dailyMinuteLimit } from "@/lib/limits";
 import { getSession } from "@/lib/session";
 
@@ -17,7 +18,7 @@ export default async function LandingPage() {
       <div className="surface-mist pt-3">
         <SiteHeader />
         <main>
-          <Hero />
+          <Hero googleEnabled={isGoogleEnabled} />
           <FactBand dailyMinutes={dailyMinuteLimit()} />
           <Features />
           <div className="bg-white">

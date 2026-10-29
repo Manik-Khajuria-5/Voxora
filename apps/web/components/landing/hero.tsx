@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { EmailAuthForm } from "../email-auth-form";
+import { GoogleButton } from "../google-button";
 
 const technologies = ["Deepgram", "Cartesia", "Twilio", "E2B"];
 
-export function Hero() {
+export function Hero({ googleEnabled }: { googleEnabled: boolean }) {
   return (
     <section className="px-6 pt-20 pb-16 lg:pt-28">
       <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.1fr_1fr]">
@@ -19,6 +20,12 @@ export function Hero() {
         <div className="motion-safe:animate-rise">
           <div className="surface-glass space-y-5 rounded-3xl border border-white p-6 shadow-xl shadow-deep/10 sm:p-10">
             <h2 className="text-lg font-medium text-primary">Start your first conversation</h2>
+            {googleEnabled && (
+              <>
+                <GoogleButton />
+                <p className="text-center text-sm text-muted-foreground">or use your email</p>
+              </>
+            )}
             <EmailAuthForm mode="signup" />
             <p className="text-center text-sm text-muted-foreground">
               Prefer your phone?{" "}
