@@ -28,7 +28,7 @@ export function SiteFooter() {
         <div className="max-w-60 space-y-4">
           <Brand />
           <p className="text-sm text-muted-foreground">
-            A voice assistant that remembers you, in the browser or over the phone.
+            Real-time voice AI that remembers you, in the browser or over the phone.
           </p>
         </div>
         <div className="flex gap-16 sm:gap-24">

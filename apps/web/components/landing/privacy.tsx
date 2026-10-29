@@ -17,8 +17,8 @@ const promises = [
   },
   {
     icon: ShieldCheck,
-    title: "Yours alone",
-    detail: "Your conversations are tied to your account",
+    title: "Isolated sandboxes",
+    detail: "In the cloud, each call runs in its own sandbox",
   },
   {
     icon: Trash2,

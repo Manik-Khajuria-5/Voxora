@@ -15,7 +15,7 @@ function googleProvider() {
 }
 
 export const auth = betterAuth({
-  appName: "Voice Agent",
+  appName: "Voxora",
   database: drizzleAdapter(db, { provider: "pg", schema }),
   session: {
     cookieCache: { enabled: true, maxAge: 300 },
@@ -27,7 +27,7 @@ export const auth = betterAuth({
     sendResetPassword: async ({ user, url }) => {
       await sendEmail({
         to: user.email,
-        subject: "Reset your Voice Agent password",
+        subject: "Reset your Voxora password",
         text: `Reset your password: ${url}`,
       });
     },
@@ -39,7 +39,7 @@ export const auth = betterAuth({
     sendVerificationEmail: async ({ user, url }) => {
       await sendEmail({
         to: user.email,
-        subject: "Verify your Voice Agent email",
+        subject: "Verify your Voxora email",
         text: `Confirm your email address: ${url}`,
       });
     },
@@ -58,7 +58,7 @@ export const auth = betterAuth({
       allowedAttempts: 5,
       phoneNumberValidator: (value) => /^\+[1-9]\d{7,14}$/.test(value),
       sendOTP: ({ phoneNumber: to, code }) =>
-        sendSms(to, `Your Voice Agent code is ${code}. It expires in 5 minutes.`),
+        sendSms(to, `Your Voxora code is ${code}. It expires in 5 minutes.`),
       signUpOnVerification: {
         getTempEmail: (value) => `${value.slice(1)}@phone.voice-agent.invalid`,
         getTempName: (value) => value,

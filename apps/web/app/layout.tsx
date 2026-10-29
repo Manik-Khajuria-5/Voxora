@@ -7,8 +7,9 @@ import "./globals.css";
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree" });
 
 export const metadata: Metadata = {
-  title: "Voice Agent",
-  description: "Talk to an assistant that remembers you, in the browser or over the phone.",
+  title: "Voxora | Real-time voice AI",
+  description:
+    "Real-time voice AI for browser and phone, with conversations you can interrupt and memory that lasts.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

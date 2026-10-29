@@ -12,8 +12,8 @@ export function Hero() {
             Voice AI That <span className="block text-primary">Remembers You</span>
           </h1>
           <p className="max-w-md text-lg text-muted-foreground">
-            Talk in your browser or over the phone. It listens, answers out loud and picks up where
-            you left off.
+            Voxora is a real-time voice AI platform for browser and phone. Speak naturally,
+            interrupt at any time and pick up where you left off.
           </p>
         </div>
         <div className="motion-safe:animate-rise">

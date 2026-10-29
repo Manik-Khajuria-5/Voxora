@@ -7,7 +7,7 @@ export function Brand({ href = "/", compact = false }: { href?: string; compact?
       <span className="flex size-8 items-center justify-center rounded-full bg-primary text-primary-foreground">
         <AudioLines className="size-4" aria-hidden />
       </span>
-      <span className={compact ? "max-sm:sr-only" : undefined}>Voice Agent</span>
+      <span className={compact ? "max-sm:sr-only" : undefined}>Voxora</span>
     </Link>
   );
 }
