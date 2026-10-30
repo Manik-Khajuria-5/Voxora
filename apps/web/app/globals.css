@@ -92,3 +92,15 @@
     radial-gradient(90% 60% at 50% 100%, #00808a 0%, transparent 100%),
     linear-gradient(180deg, var(--navy) 0%, #0f3a49 100%);
 }
+
+@utility surface-console {
+  background-color: var(--deep);
+  background-image:
+    linear-gradient(rgb(102 204 209 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(102 204 209 / 0.05) 1px, transparent 1px),
+    radial-gradient(70% 80% at 50% 100%, rgb(0 124 134 / 0.55) 0%, transparent 100%);
+  background-size:
+    40px 40px,
+    40px 40px,
+    100% 100%;
+}
