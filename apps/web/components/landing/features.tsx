@@ -40,7 +40,7 @@ const tabs = [
 
 export function Features() {
   return (
-    <section id="features" className="surface-mist scroll-mt-20 px-6 py-24">
+    <section id="features" className="surface-veil scroll-mt-20 px-6 py-24">
       <div className="mx-auto max-w-6xl space-y-12">
         <SectionHeading lead="Made for" accent="Real Conversations" />
         <Tabs defaultValue="natural" className="gap-12">

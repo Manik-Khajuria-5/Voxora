@@ -24,7 +24,7 @@ Replace the plain dark UI with a light, teal, polished one, and add a public lan
 | `/settings` | Phone number and memory cards |
 
 ## Landing sections
-Header, hero with sign-up card, technology strip, product facts, feature tabs with call visual, three steps, use cases carousel, privacy, closing call to action, footer.
+Header, centred hero with one sign-up button and an animated example call, technology strip, product facts, feature tabs with call visual, three steps, use cases carousel, privacy, closing call to action, footer.
 
 ## Commits
 1. `docs: add UI redesign plan`
